@@ -3,11 +3,122 @@
   <id>https://kitty-xm.github.io/</id>
   <title type="text">kitty&apos;s blog</title>
   <subtitle type="text">喵喵喵</subtitle>
-  <updated>2026-11-15T00:00:00.000Z</updated>
+  <updated>2026-11-22T00:00:00.000Z</updated>
   <author><name>枭</name></author>
   <link rel="alternate" href="https://kitty-xm.github.io/"/>
   <link rel="self" href="https://kitty-xm.github.io/atom.xml"/>
   <generator uri="https://github.com/CuteLeaf/Firefly">Firefly v6.16.8</generator>
+    <entry>
+      <id>https://kitty-xm.github.io/posts/%E4%B8%80%E4%BA%9B%E6%A6%82%E5%BF%B5/</id>
+      <title type="text">一些概念</title>
+      <published>2026-11-22T00:00:00.000Z</published>
+      <updated>2026-11-22T00:00:00.000Z</updated>
+      <author><name>枭</name></author>
+      <link rel="alternate" href="https://kitty-xm.github.io/posts/%E4%B8%80%E4%BA%9B%E6%A6%82%E5%BF%B5/"/>
+      <summary type="text"></summary>
+      <content type="html"><![CDATA[<section><h1>知识点<a href="#知识点"><span>#</span></a></h1><section><h3>绝对路径/相对路径<a href="#绝对路径相对路径"><span>#</span></a></h3><p><strong>绝对路径</strong>：从 “根” 开始写全，不管当下在哪个网页，拼出来的地址都唯一确定。开头的 <code>/</code> 就表示 “从站点根目录开始”。所以绝对路径直接接到域名后面就能访问，不用参考当前页面在哪。</p><blockquote><p>HTTP 里说的 “绝对路径” 通常指从根开始的 URL 路径；严格意义上完整绝对 URL 还要带协议和域名。
+<strong>相对路径</strong>：只写 “相对于当前位置” 的一段，必须知道当下在哪个网页，才能解析出真实地址。</p></blockquote></section><section><h3>java<a href="#java"><span>#</span></a></h3><p>Java是一种<strong>面向对象的编程语言</strong>，依靠JVM （java虚拟机）实现跨平台；程序运行时new出来的对象放在内存里，由CPU 执行处理。而且java常用于后端服务。</p></section><section><h3>CPU<a href="#cpu"><span>#</span></a></h3><p>CPU（中央处理器），百度上说“中央处理器（Central Processing Unit，简称CPU）作为计算机系统的运算和控制核心，是信息处理、程序运行的最终执行单元。”所以CPU 相当于电脑的大脑，负责计算、执行指令、运行代码、刷新画面。</p></section><section><h3>硬盘/内存<a href="#硬盘内存"><span>#</span></a></h3><p>硬盘（固态硬盘）：长期存东西，关机后数据还在。</p><p>内存：临时仓库，程序<strong>正在运行的时候</strong>才把要用的数据放进来；关机/程序关闭，里面的数据直接清空。像程序运行时，对象就存在于内存里。</p><p>在电脑上，平时那些<strong>应用程序的安装包及程序本体</strong>相当于储存到了硬盘里，而应用打开那些的<strong>界面</strong>是在内存里。能看到的窗口、按钮、文字这些界面数据，运行时是放在内存里的，CPU不断读取内存里的数据，刷新画面到屏幕上。</p><p>用更形象的理解可以把硬盘看作书架，把内存看作书桌。书架用于长期存放书籍，而内存是要看哪本书就把它拿到书桌上去看，关闭程序则相当于把书又重新放回书架。</p></section><section><h3>类/对象<a href="#类对象"><span>#</span></a></h3><p>百度百科说“类和对象是面向对象编程技术中最基本的核心概念，常被误解为两种计算机语言的合称。类作为<strong>抽象模板</strong>，<strong>描述对象的属性和行为</strong>，对象则是<strong>类的具体实例</strong>，是<strong>具有类类型的变量</strong>。类定义数据结构与方法，通过封装数据与操作实现现实实体的计算机映射；对象通过new运算符调用构造方法实例化，生成独立内存空间的实体。面向对象编程包含封装、继承和多态性等基本原则 ，其中多态性允许以不同方式实现相同属性或方法。在Java、C#、Python等编程语言中，类的定义与对象实例化是构建面向对象程序的基础能力。”</p><p>所以<strong>类</strong>本质上是一个“模板”，用来定义同一类事物的属性和行为。</p><p>而<strong>对象</strong>是类的实例，对象是按类生产出的“实物”，它代表内存中存储数据的具体实体，包含属性（数据）和方法（行为）‌，属性就是需要记忆的信息，方法就是对象能够提供的服务。对象可以是一个变量，一个数据结构，或是一个函数。在软件系统中，对象具有唯一的标识符。</p><blockquote><p><code>new</code>是 Java 的关键字，作用是按照类在内存里造一个实实在在的对象。</p></blockquote></section><section><h3>面向对象/面向过程<a href="#面向对象面向过程"><span>#</span></a></h3><p><strong>面向对象</strong>（代表：Java）重点是<strong>有什么东西</strong>，先定义事物，再造出事物，造出的东西本身自带属性，会做事情。偏向概念性，所以会比较笼统。</p><p>然而<strong>面向过程</strong>（代表：C 语言）重点是<strong>怎么做</strong>，一步一步地写流程，比较细节，更关注动作和步骤。</p></section><section><h3>序列化/反序列化<a href="#序列化反序列化"><span>#</span></a></h3><p>程序运行时，对象存在于内存里，<strong>序列化</strong>就是把这个对象的状态转换成<strong>一串字节流或字符串</strong>，方便：</p><ul>
+<li>写入文件</li>
+<li>通过网络传输</li>
+<li>存进数据库/缓存</li>
+<li>在进程之间传递
+反序列化就是把“序列化后的数据”重新还原成程序中的对象。</li>
+</ul><p>延伸出来的<strong>Java反序列化漏洞</strong>就可以：</p><ol>
+<li>构造恶意序列化字节流；</li>
+<li>让服务器反序列化时加载某些“可利用类”；</li>
+<li>触发这些类的 readObject 等方法；</li>
+<li>通过反射等机制串联调用；</li>
+<li>最终执行系统命令、读写文件、发起网络请求等。</li>
+</ol><p>CTF 中看到这些特征，通常要考虑反序列化：</p><ul>
+<li>Base64 字符串以 rO0AB 开头，这是 Java 序列化数据的常见特征；</li>
+<li>HTTP 请求里有 Content-Type: application/x-java-serialized-object；</li>
+<li>Cookie、POST 参数、RMI 接口传入二进制或 Base64 数据；</li>
+<li>PHP 中看到 O:4:“User”:… 这种序列化字符串。</li>
+</ul></section><section><h3>CC链<a href="#cc链"><span>#</span></a></h3><p>CC链是Java反序列化攻击中的一种经典利用链。靠 Apache Commons Collections 这个工具包，串起一串类的方法调用，实现远程命令执行（RCE）。</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>恶意序列化数据</span></div></div><div><div><div>2</div></div><div><span><span>  </span></span><span>→ 服务器 readObject 反序列化</span></div></div><div><div><div>3</div></div><div><span><span>  </span></span><span>→ 触发 Commons Collections 中的 Transformer 等类</span></div></div><div><div><div>4</div></div><div><span><span>  </span></span><span>→ 反射调用 Runtime.exec()</span></div></div><div><div><div>5</div></div><div><span><span>  </span></span><span>→ 执行命令</span></div></div></code></pre><div><div></div><div></div></div></figure></div><blockquote><p>CC 链就是：攻击者构造一个特殊的恶意对象 → 序列化后发给 Java 服务端 → 服务端反序列化还原对象，自动顺着一串类的方法一路调用下去，最后调用<code>Runtime.exec()</code>，在服务器上执行系统命令。</p></blockquote><p>所以反序列化是漏洞入口和触发机制；
+CC 链是利用Commons Collections库构造出来的具体攻击路径。CC 链就是利用反序列化这一机制，把正常类串成从反序列化入口到命令执行的攻击链。</p><blockquote><p>反序列化机制的危险来自“对不可信数据做反序列化”以及“反序列化过程中会自动调用对象方法”</p></blockquote></section></section>]]></content>
+    </entry>
+    <entry>
+      <id>https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A55/</id>
+      <title type="text">周报5</title>
+      <published>2026-11-22T00:00:00.000Z</published>
+      <updated>2026-11-22T00:00:00.000Z</updated>
+      <author><name>枭</name></author>
+      <link rel="alternate" href="https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A55/"/>
+      <summary type="text"></summary>
+      <content type="html"><![CDATA[<section><h1>概述<a href="#概述"><span>#</span></a></h1><p>极客基本只剩“困难”和“大师”题了，所以这周基本都在打IS的题。</p></section>
+<section><h1>WP<a href="#wp"><span>#</span></a></h1><section><h2>王的体检报告<a href="#王的体检报告"><span>#</span></a></h2><p>进⼊题⽬⽹址后是⼀个正常的赛事⻚⾯， 先Ctrl+U看⼀下源码。
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="672" height="255" src="/_astro/e42.Cjb51hEK_1WqFA3.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+源码里给了两个路径，分别看一下：
+第一个路径的页面是这样
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1408" height="780" src="/_astro/e43.C6QjUyPE_29pTVo.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+第二个长这样：
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1075" height="564" src="/_astro/e44.CUTRfRjV_ZptFEH.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+由第一个页面可以知道请求方法不对，应该用POST，但是单单post请求没有用在第二个网址里面看到页面仅供官方体检工具发起检查，下面还有提示的谜底藏在这个地址里，刚开始一直在第二个vip体检入口这个页面打开开发者模式在hackbar里面改UA，但是一直不行，后面返回第一个页面里面用POST请求，并且改Referer请求头为第二个VIP页面的网址以及把UA改为提供的官方体检工具后出现了一段JSON代码。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1540" height="144" src="/_astro/e45.C3GFETm9_Zxs8Fh.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+﻿其中包含了的网页路径以及cookie和临时凭证。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="2053" height="823" src="/_astro/e46.9UMqaADO_Z2aCfaw.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+将前面的Unicode的编码解码后发现临时凭证是一次性的。所以用了一次没有对之后就得换新的token。
+将提供的路径和cookie都用post请求给health check那个页面，结果跳404。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="2559" height="1086" src="/_astro/e47.FwMUH6r-_1GsuUK.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+后来发现给出的路径前面并没有带根，是相对路径，根据路径格式填路径为题目地址后加上/vip-daycare/preview/vip-daycare-preview-3c9d04
+<figure><img alt="&gt;.&lt;" loading="lazy" width="2283" height="879" src="/_astro/e48.DzWXffCB_ZylAXo.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+再次请求依然是404但是提示说请求方法不对，改为GET请求，回显就是flag。<p></p></section><section><h2>git-leak<a href="#git-leak"><span>#</span></a></h2><p>这道题是静态环境，只有一个附件。题目名字叫gitleak，所以这道题大概率是考git泄露。
+附件下载后发现是一个站点的源码文件夹，直接用VScode打开就可以查看源码。
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="1015" height="430" src="/_astro/e49.6FxbJxOV_fsvCQ.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+在各个文件中查找关键词都找不到东西，怀疑是在历史文件里。
+查看提交历史可以发现index.php文件被改动过。
+用git命令读取提交里的原始版本，发现git show HEAD.php输出第一行就是注释形式的 flag。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1386" height="438" src="/_astro/e50.CEgNNmp9_A7YJc.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p></section><section><h2>春天の路<a href="#春天の路"><span>#</span></a></h2><p>这道题附带了一个附件先下载，然后打开容器查看题目页面
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="1006" height="217" src="/_astro/e54.iizvz1Vo_Z1jovvb.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+Ctrl+U查看源码发现页面干干净净。扫描一下
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1599" height="1473" src="/_astro/e56.DojT1Zim_Z2rJoaH.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+都看了一下发现页面根本就没有变化
+没有思路了去看看附件，在SecurityFilter.java里可以看到：
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1569" height="1426" src="/_astro/e57.DPQS2ioV_ZS0aGy.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+从中可以知道白名单排在鉴权之前：只要路径 “看起来” 以 .css / .js / .png / .ico 结尾，后面的 admin 校验整段跳过。而且鉴权依据的路径不是Spring路由依据的路径，过滤器比的是 “解码一次后的原始URI”，Spring匹配handler前还会removeSemicolonContent，把;及其后内容删掉。两边看到的字符串不同，前缀检查就失效。
+又在看到：
+<figure><img alt="&gt;.&lt;" loading="lazy" width="877" height="619" src="/_astro/e58.ButUrdKT_2n6hXd.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+/ 只返回一句提示，没有其他入口，所以目标就是把/admin/flag打出来。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1117" height="232" src="/_astro/e59.CYdZNfH6_Z1XYc0g.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+依然不行。
+想起来有过滤器，再加上Spring匹配的话，尝试/admin/flag;.css，flag就出来了。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1141" height="262" src="/_astro/e55.DwetXD93_1biTn0.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+后续发现<code>/admin;/flag</code>、<code>/admin/flag;.css</code>、<code>/admin/flag;a.css</code>、<code>/admin;.css/flag</code>四种路径都能够拿到flag。<p></p><blockquote><p>过滤器比 “带分号的原文”，而Spring匹配的是 “去掉分号后的路径”。
+扫描器按字典拼字面 URL，不会在路径中加字符，而且401的路径会被扫描器直接跳过，所以扫描器扫不到目标路径。</p></blockquote></section><section><h2>Seal the Report<a href="#seal-the-report"><span>#</span></a></h2><p>打开题目页面发现有文件上传
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="1648" height="1452" src="/_astro/e51.DoQ36jTJ_Z2oHLp0.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+先试试上传一个一句话木马，上传后有个识别码.但是这个识别码放入下面的分析识别码之后长度对不上没有办法查询.
+不知道干什么了扫描一下页面然后扫出来了一个phpinfo
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1009" height="441" src="/_astro/e52.DHX75opd_Z1bNUhA.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+一下这个路径。发现了三个接口。
+● POST /api/attachments：上传附件，文件存成 sha256(内容).blob，返回一个 64 位的 id；
+● GET /api/receipt/preview?token=：token 先 base64 解码，再 unserialize；
+● GET /api/results/&lt;32位hex&gt;：读结果文件，id 被正则锁死，没法目录穿越。
+翻源码看到：Receipt销毁的时候会调 job-&gt;finish()，finish() 里先校验 assetId 是 64 位小写 hex，然后直接就include了 attachments 目录下对应的blob文件。
+所以先上传一段 PHP 代码，拿到它的 sha256 当 assetId，拼进反序列化串base64 之后加进preview 的token，触发include。
+一开始的木马里面没有接错误处理，页面一直 400 啥也不回；后来在马开头把错误处理盖掉、操作都包进 try/catch，就正常回显了。
+这时候知道 flag 在 /run/flag，但 open_basedir 只放行了 /srv/app、/tmp/appvar、/tmp/appupload，flag 在外面；命令执行函数也被 disable_functions 禁了。
+试了改 basedir、软链硬链、mail() 注入、各种读文件函数，全被 basedir 拦了。
+但是disable_functions 只是 PHP要禁函数，拦不了 C 层直接调libc的 system()。这版 PHP 8.5 有 Pdo\Sqlite::loadExtension，可以加载动态库。
+本地写个 so，constructor 里用 system() 把 id、flag、目录列表写到 basedir 内的 flag.txt：<p></p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>#include</span><span> </span><span>&lt;stdlib.h&gt;</span></div></div><div><div><div>2</div></div><div><span>attribute</span><span><span>((</span><span>constructor</span><span>))</span></span></div></div><div><div><div>3</div></div><div><span>    </span><span>static</span><span> </span><span>void</span><span> </span><span>pwn_init</span><span>(</span><span>void</span><span>) {</span></div></div><div><div><div>4</div></div><div><span>    </span><span>system</span><span>(</span><span>"{ id; cat /run/flag /flag 2&gt;&amp;1; ls -la /run 2&gt;&amp;1; } &gt; /tmp/appvar/flag.txt 2&gt;&amp;1"</span><span>);</span></div></div><div><div><div>5</div></div><div><span>}</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>译后base64塞进 PHP马，马把so写到/tmp/appvar，再loadExtension 加载：</p><div><figure><figcaption></figcaption><pre><code><div><div><div>1</div></div><div><span>$db</span><span><span> </span><span>=</span><span> </span></span><span>new</span><span> Pdo\</span><span>Sqlite</span><span>(</span><span>"sqlite::memory:"</span><span>);</span></div></div><div><div><div>2</div></div><div><span>$db</span><span>-&gt;</span><span>loadExtension</span><span>(</span><span>"/tmp/appvar/exploit.so"</span><span>);</span></div></div><div><div><div>3</div></div><div><span>echo</span><span><span> </span><span>@</span></span><span>file_get_contents</span><span>(</span><span>"/tmp/appvar/flag.txt"</span><span>);</span></div></div></code></pre><div><div></div><div></div></div></figure></div><p>加载时报了一个缺 sqlite3__init 入口的错，但是 constructor 在 dlopen 阶段已经先跑完了，命令早就执行完，不影响后续继续操作。读回 flag.txt 就拿到 flag。
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="1302" height="753" src="/_astro/e53.PaWhteU8_Z1zX4hq.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p></section><section><h2>元素属性<a href="#元素属性"><span>#</span></a></h2><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1666" height="979" src="/_astro/e60.BPlveWlN_Z1wcT39.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+这个页面上可以看到有一个登陆界面,也是登陆处下方的awaiting operator credentials说等待操作员权限。所以应该是要用操作员的帐密登入了。先抓个登录行为的包看看有没有cookie。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1495" height="553" src="/_astro/e61.DmzG8U9m_7vuDP.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+意料之中的401了，但是没有cookie，返回页面扫一下。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1450" height="633" src="/_astro/e62.BAW2mPX1_Zt3hXO.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+发现有robots.txt泄露。进路径。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="504" height="141" src="/_astro/e63.Cado_89n_Z1SJ3jO.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+发现给了一个新路径啊/robotx.txt
+<figure><img alt="&gt;.&lt;" loading="lazy" width="304" height="141" src="/_astro/e64.DkdmsAXw_12RV9x.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+OK拿到了一份账密,返回主页登一下。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="808" height="900" src="/_astro/e65.CyDv5DUb_1Mh47.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+明晃晃有一个flag.txt文件啊，OPEN。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="751" height="334" src="/_astro/e66.WrYV7WXN_2qDUDy.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+提示去看JS源文件
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1614" height="528" src="/_astro/e67.Bn9EuviJ_Z1bD9nE.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+把这个disabled删了。
+<figure><img alt="&gt;.&lt;" loading="lazy" width="1681" height="886" src="/_astro/e68.DZdAqdOX_1i7qxe.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
+那个就出来了另外把true改成false也可以拿flag。<p></p></section></section>]]></content>
+    </entry>
     <entry>
       <id>https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A54/</id>
       <title type="text">周报4</title>
