@@ -22,31 +22,47 @@
 <figure><img alt="&gt;.&lt;" loading="lazy" width="1156" height="958" src="/_astro/e82.jO-JZuBH_Z2efpe7.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
 <figure><img alt="&gt;.&lt;" loading="lazy" width="1215" height="360" src="/_astro/e85.Bk1446oO_ZdhzDz.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p></section>
 <section><h1>知识点（套路技巧+原理）<a href="#知识点套路技巧原理"><span>#</span></a></h1><section><h2>文件上传<a href="#文件上传"><span>#</span></a></h2><section><h3>比较简单的（Web151~152）<a href="#比较简单的web151152"><span>#</span></a></h3><p>上传符合题目要求的一句话木马文件（如图片、html等等）然后抓包上传行为改文件后缀为php。</p><blockquote><p><code>php</code>被过滤时可以采用大小写绕过。
-一句话木马结构为 <code>&lt;?php @eval($_POST['cmd']); ?&gt;</code> 或者 <code>&lt;?php @eval($_GET['cmd']); ?&gt;</code>，不要又忘了！！！</p></blockquote></section><section><h3>.user.ini的妙用原理（Web53~155）<a href="#userini的妙用原理web53155"><span>#</span></a></h3><p>.user.ini中两个中的配置就是<strong>auto_prepend_file</strong>和<strong>auto_append_file</strong>。这两个配置的意思就是：我们指定一个文件（如1.png），那么该文件就会被包含在要执行的php文件中（如index.php）.这两个设置的区别只是在于auto_prepend_file是在文件前插入，auto_append_file在文件最后插入。 只不过打安全在文件前插入用的更多。利用.user.ini的前提是服务器开启了CGI或者FastCGI，并且上传文件的存储路径下有index.php可执行文件。就是.user.ini可以把你指定的一个文件包含到这个目录下任意一个会以php执行的文件中（比如index.php、test.php），当访问index.php后这个被指定的文件，无论后缀是什么，都会以php的方式进行读取，所以可以绕过后端检测。
-一般情况下这类题的解决流程：</p><ol>
+一句话木马结构为 <code>&lt;?php @eval($_POST['cmd']); ?&gt;</code> 或者 <code>&lt;?php @eval($_GET['cmd']); ?&gt;</code>，不要又忘了！！！</p></blockquote></section><section><h3>.user.ini的妙用原理（Web53~155）<a href="#userini的妙用原理web53155"><span>#</span></a></h3><p>.user.ini中两个中的配置就是<strong>auto_prepend_file</strong>和<strong>auto_append_file</strong>。这两个配置的意思就是：我们指定一个文件（如1.png），那么该文件就会被包含在要执行的php文件中（如index.php）.这两个设置的区别只是在于auto_prepend_file是在文件前插入，auto_append_file在文件最后插入。 只不过打安全在文件前插入用的更多。利用.user.ini的前提是服务器开启了CGI或者FastCGI，并且上传文件的存储路径下有index.php可执行文件。就是.user.ini可以把你指定的一个文件包含到这个目录下任意一个会以php执行的文件中（比如index.php、test.php），当访问index.php后这个被指定的文件，无论后缀是什么，都会以php的方式进行读取，所以可以绕过后端检测。</p><p>一般情况下这类题的解决流程：</p><ol>
 <li>先上传一个.user.ini文件</li>
 <li>再上传写入了一句话木马的图片马</li>
 <li>扫描题目页面找页面下对应的php文件（很多时候都是index.php）</li>
 <li>用蚁剑连接该目录网址（<a href="http://.../upload/index.php%E8%BF%99%E7%A7%8D%EF%BC%89" target="_blank">http://…/upload/index.php这种）</a></li>
-<li>在蚁剑里找flag.php（路径一般都是var/www/html/flag.php）
-<strong>注</strong>：</li>
-</ol><ul>
-<li>如果.user.ini文件上传不了，就改成能上传成功的后缀然后抓包把后缀又改回来。</li>
-<li>蚁剑连接都是<a href="http://%E5%A4%B4%EF%BC%8Chttps://%E7%9A%84%E8%BF%9E%E4%B8%8D%E4%BA%86%E3%80%82" target="_blank">http://头，https://的连不了。</a></li>
-<li>图片马的制作：我这里就只说合并了，在终端输：<code>copy /b 1.png + shell.txt 2.png</code>就行。(<em>啊不过哈不排除某些神题二进制合并的图片马反而用不了说格式不对啊，这时候你就直接拿那个呃文本文档txt后缀改成png就行了</em>)</li>
-<li><code>php</code>被过滤时可以采用大小写绕过。</li>
-<li>如果/upload/index.php在蚁剑里面连接返回为空的话就直接连/upload</li>
-<li>当<code>[]</code>被过滤的时候可以用花括号<code>{}</code>绕过 （Web156）</li>
-<li>当 <code>[]</code> <code>{}</code> <code>;</code> <code>()</code> 都被过滤的时候可以直接采用命令执行，类似 <code>&lt;?=</code>tac ../f*<code>?&gt;</code>  （Web157~159）</li>
-<li>如果在上一点的基础上还过滤了空格、反引号 <strong>`</strong> 以及log字符串的话，显然日志路径 /var/log/没法用了，所以这里采用日志包含注入，include包含文件加上字符串拼接log。就像这样： <code>&lt;?=include"/var/lo"."g/nginx/access.lo"."g"?&gt;</code> ，没有过滤双引号可以用 <strong>.</strong> 分隔开log，PHP 解析时会自己拼接成完整的路径从而达到绕过的目的。另外，Nginx 的访问日志会记录每个请求的 User-Agent 头。所以可以将恶意 PHP 代码写入 User-Agent，这样代码就会被记录到日志文件中。（日志投毒） （Web160）</li>
-<li>如果题目要求的格式是图片并且有文件头校验的话，就可以在刚刚的两份文件也就是.user.ini文件和新建的那个png文件的最开始都带上 <code>GIF89a</code> （最好换行跟正文内容隔开哦）（Web161）</li>
+<li>在蚁剑里找flag.php（路径一般都是var/www/html/flag.php）</li>
+</ol><p><strong>注</strong>：</p><ul>
+<li>
+<p>如果.user.ini文件上传不了，就改成能上传成功的后缀然后抓包把后缀又改回来。</p>
+</li>
+<li>
+<p>蚁剑连接都是<a href="http://%E5%A4%B4%EF%BC%8Chttps://%E7%9A%84%E8%BF%9E%E4%B8%8D%E4%BA%86%E3%80%82" target="_blank">http://头，https://的连不了。</a></p>
+</li>
+<li>
+<p>图片马的制作：我这里就只说合并了，在终端输：<code>copy /b 1.png + shell.txt 2.png</code>就行。(<em>啊不过哈不排除某些神题二进制合并的图片马反而用不了说格式不对啊，这时候你就直接拿那个呃文本文档txt后缀改成png就行了</em>)</p>
+</li>
+<li>
+<p><code>php</code>被过滤时可以采用大小写绕过。</p>
+</li>
+<li>
+<p>如果/upload/index.php在蚁剑里面连接返回为空的话就直接连/upload</p>
+</li>
+<li>
+<p>当<code>[]</code>被过滤的时候可以用花括号<code>{}</code>绕过 （Web156）</p>
+</li>
+<li>
+<p>当 <code>[]</code> <code>{}</code> <code>;</code> <code>()</code> 都被过滤的时候可以直接采用命令执行，类似 <code>&lt;?=</code>tac ../f*<code>?&gt;</code>  （Web157~159）</p>
+</li>
+<li>
+<p>如果在上一点的基础上还过滤了空格、反引号 <strong>`</strong> 以及log字符串的话，显然日志路径 /var/log/没法用了，所以这里采用日志包含注入，include包含文件加上字符串拼接log ，就像这样： <code>&lt;?=include"/var/lo"."g/nginx/access.lo"."g"?&gt;</code> ，没有过滤双引号可以用 <strong>.</strong> 分隔开log ，PHP 解析时会自己拼接成完整的路径从而达到绕过的目的。另外，Nginx 的访问日志会记录每个请求的 User-Agent 头。所以可以将恶意 PHP 代码写入 User-Agent，这样代码就会被记录到日志文件中。（日志投毒） （Web160）</p>
+</li>
+<li>
+<p>如果题目要求的格式是图片并且有文件头校验的话，就可以在刚刚的两份文件也就是.user.ini文件和新建的那个png文件的最开始都带上 <code>GIF89a</code> （最好换行跟正文内容隔开哦）（Web161）</p>
+</li>
 </ul><p>以上这几种解决方法的流程大概就是这样子：</p><ol>
 <li>先上传一个.user.ini文件</li>
 <li>新建一个文本文档，然后在文档中填入前面提到的那些不管是命令执行还是日志注入都可以，把后缀改成题目要求的格式，保存</li>
 <li>上传刚刚新建的文件</li>
 <li>Sign题目网页访问/upload/index.php (对了，如果是日志注入的话得抓包这个行为然后在BP里面改了之后再放行)
 <strong>注</strong>：.user.ini文件里的内容必须要和新建的文件的名字相符合！！文件名得是一样的才行！！！</li>
-</ol></section><section><h3>php短标签（Web155）<a href="#php短标签web155"><span>#</span></a></h3><p>一则WP里面讲的非常详细<em>web155和web154的区别在于upload.php对于字符检测所使用的函数不同 两段代码的主要差异在于检查文件内容是否包含“php”字符串时使用的函数： 154代码使用 strrpos($content, “php”) == FALSE： strrpos 查找字符串中“php”最后一次出现的位置（区分大小写），返回位置索引或 FALSE。 如果文件内容中包含“php”（如 <code>&lt;?php</code>），strrpos 返回非 FALSE，导致上传失败，返回错误代码 code=&gt;3 和消息“文件内容不合规”。 155代码使用 stripos($content, “php”) === FALSE： stripos 类似 strrpos，但不区分大小写，查找“php”第一次出现的位置。 使用严格比较 === FALSE，检查是否完全没有找到“php”（如 PHP 或 php）。 如果文件内容包含“php”或“PHP”，上传失败，返回错误代码 code=&gt;2 和消息“文件类型不合规”</em></p><p>简单来说的话PHP短标签大概分为两类：<code>&lt;?=</code>和<code>&lt;? </code>,这两种的区别是前者更加泛用一点点，后者则需要条件<code>short_open_tag=On</code>才可以使用，前者则没有这个要求。</p></section></section><section><h2>文件包含<a href="#文件包含"><span>#</span></a></h2><section><h3>没有过滤时可以采用三种方法：<a href="#没有过滤时可以采用三种方法"><span>#</span></a></h3><ol>
+</ol></section><section><h3>php短标签（Web155）<a href="#php短标签web155"><span>#</span></a></h3><p>一则WP里面讲的非常详细 <em>web155和web154的区别在于upload.php对于字符检测所使用的函数不同 两段代码的主要差异在于检查文件内容是否包含“php”字符串时使用的函数： 154代码使用 strrpos($content, “php”) == FALSE： strrpos 查找字符串中“php”最后一次出现的位置（区分大小写），返回位置索引或 FALSE。 如果文件内容中包含“php”（如 <code>&lt;?php</code>），strrpos 返回非 FALSE，导致上传失败，返回错误代码 code=&gt;3 和消息“文件内容不合规”。 155代码使用 stripos($content, “php”) === FALSE： stripos 类似 strrpos，但不区分大小写，查找“php”第一次出现的位置。 使用严格比较 === FALSE，检查是否完全没有找到“php”（如 PHP 或 php）。 如果文件内容包含“php”或“PHP”，上传失败，返回错误代码 code=&gt;2 和消息“文件类型不合规”</em></p><p>简单来说的话PHP短标签大概分为两类：<code>&lt;?=</code>和<code>&lt;? </code>,这两种的区别是前者更加泛用一点点，后者则需要条件<code>short_open_tag=On</code>才可以使用，前者则没有这个要求。</p></section></section><section><h2>文件包含<a href="#文件包含"><span>#</span></a></h2><section><h3>没有过滤时可以采用三种方法：<a href="#没有过滤时可以采用三种方法"><span>#</span></a></h3><ol>
 <li>
 <p><strong>日志包含</strong>
 &gt;?file=../../../../var/log/nginx/access.log
@@ -61,21 +77,19 @@
 <p><strong>fliter伪协议</strong>(最好是知道flag在哪个位置的时候用)
 &gt;?file=php://filter/convert.base64-encode/resource=flag.php</p>
 </li>
-</ol><p><strong>注</strong>如果对某字符串进行了过滤的话（类似php、flag），局部对该被过滤字符/字符串进行相对应的绕过就行，方法依然是可行的。如果过滤条件明显导致了某种方法换一种方法（比如data）。过滤比较多的情况可以采用<strong>日志注入</strong>（Web78~81）</p></section></section><section><h2>JWT<a href="#jwt"><span>#</span></a></h2><p>我这里给出一套一般情况下的JWT类型题的做题流程哈：</p><ol>
+</ol><p><strong>注</strong>如果对某字符串进行了过滤的话（类似php、flag），局部对该被过滤字符/字符串进行相对应的绕过就行，方法依然是可行的。如果过滤条件明显导致了某种方法换一种方法（比如data）。过滤比较多的情况可以采用<strong>日志注入</strong>（Web78~81）</p></section></section><section><h2>JWT<a href="#jwt"><span>#</span></a></h2><p>有关JWT这类题的原理我在周报4里面就已经写过了所以我这里给出一套一般情况下的JWT类型题的<strong>做题流程</strong>哈：</p><ol>
 <li>抓包登录行为并发送至重放模块</li>
 <li>点击模块中的JSON Web Token改payload、header等等，一般情况下会把uid改为1，把username改为admin或garlic，这个视具体题目情景而定。</li>
 <li>拿到用户登录给的token进行爆破密钥</li>
 <li>得到密钥后伪造token</li>
-<li>拿新token登入就好
-我这里推荐一个生成JWT token的网址挺好用的还是: <a href="https://www.jwt.io/" target="_blank">https://www.jwt.io/</a> ,当然也可以跑Python脚本生成token，像我这里这种：
-<figure><img alt="&gt;.&lt;" loading="lazy" width="1707" height="442" src="/_astro/e86.DG8nku9S_1spIL8.webp" /><figcaption>&gt;.&lt;</figcaption></figure></li>
-</ol></section></section>
+<li>拿新token登入就好</li>
+</ol><p>我这里推荐一个生成JWT token的网址挺好用的还是: <a href="https://www.jwt.io/" target="_blank">https://www.jwt.io/</a> ,当然也可以跑Python脚本生成token，像我这里这种：
+</p><figure><img alt="&gt;.&lt;" loading="lazy" width="1707" height="442" src="/_astro/e86.DG8nku9S_1spIL8.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p></section></section>
 <section><h1>WP<a href="#wp"><span>#</span></a></h1><section><h2>大蒜哥<a href="#大蒜哥"><span>#</span></a></h2><p>先看题面</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="499" height="202" src="/_astro/e69.D34Ki416_ZUp96j.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>显而易见应该是身份伪造,所以猜测应该是伪造Cookie或者是JWT两个方向。
 但是抓了登录界面之后没有发现Cookie，但是有JWT（ey…）， OK现在拿到了这次登陆的token，可以去爆破密钥了。我这里是搞了一个通用的JWT的密钥爆破脚本，塞了一个很大的字典。这里的操作是离线的,所以不用担心次数。爆破出来的密钥是123123，现在就可以去伪造token了。
 啊然后这边呢我是又搞了一个JWT伪造token的脚本啊。</p><p>通过前面获得的token来解密出来可以知道payload内容:</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1680" height="1287" src="/_astro/e70.BRWTCPz9_jqE3i.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>运行脚本，在终端里面输入密钥，并且在输入payload的时候把uid改为1（
 uid: 1 是照代码里 GARLIC #001 猜的），其他的不变。将生成的token在题目页面F12打开hackbar改Authorization为<code>Bearer 新token</code>,URL填当前页面地址后面加上api/vault，（在抓包登录界面的时候F12网络里面可以看到这个路径），执行后会变成JSON页面，就像这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1693" height="925" src="/_astro/e71.C_ReL5Og_Z2iPIkz.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>如果用的是控制台就长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="825" height="483" src="/_astro/e74.p6Yv4UA6_Z2gXCRg.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>页面的JSON给出了<code>mode</code>、<code>username</code>和<code>consolescript</code>,说明已经获得管理员权限，指明了下一步要去的路径。
-因为没获得管理员权限时的拿到的JSON长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="2559" height="777" src="/_astro/e72.nJqaGnkn_Bocwe.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>好继续下一步，我们直接去访问给出的接口<code>/api/admin/console-script</code>进入游戏卡带界面：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1266" height="1045" src="/_astro/e73.DGogewOA_Z19vLB.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>用控制台的页面长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1967" height="936" src="/_astro/e75.BbI0TTlp_Z29V252.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>根据前端源码中的提示：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="657" height="138" src="/_astro/e76.CvUzevDw_2ioxeg.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>采用JSON格式向页面POST <code>{"game":"gta6","settings":{"quality":"ultra"}}</code> ，如图：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1299" height="709" src="/_astro/e77.BECaP4rA_Z22RHaq.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>但是游戏gta6还处于锁定状态，应该是有权限校验，考虑原型链污染。</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="516" height="130" src="/_astro/e78.MGNQJT4c_Z2mfOmS.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>发现确实会检查，用 <code>__proto__</code> 向全局的对象原型注入属性 <code>gta6_play: true</code> ，这样当后端代码处理 settings 对象时，<strong>proto</strong> 就能生效，放行权限，解除锁定，就拿到flag了。</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1291" height="718" src="/_astro/e79.CsIh-W8q_Z21b5h0.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>用控制台长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1322" height="493" src="/_astro/e80.DrYWv8e-_Z27KNuQ.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>os&lt;我刚开始一直是用bp在做&gt;，但是一直返回不管怎么改登陆行为的包都是返回401，但是我拿一模一样的token从BP粘贴到控制台或者Hackbar就能进，诡异，明明接口都是<code>api/vault </code>。。。</p><p>Web入门162
-先看题
+因为没获得管理员权限时的拿到的JSON长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="2559" height="777" src="/_astro/e72.nJqaGnkn_Bocwe.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>好继续下一步，我们直接去访问给出的接口<code>/api/admin/console-script</code>进入游戏卡带界面：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1266" height="1045" src="/_astro/e73.DGogewOA_Z19vLB.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>用控制台的页面长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1967" height="936" src="/_astro/e75.BbI0TTlp_Z29V252.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>根据前端源码中的提示：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="657" height="138" src="/_astro/e76.CvUzevDw_2ioxeg.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>采用JSON格式向页面POST <code>{"game":"gta6","settings":{"quality":"ultra"}}</code> ，如图：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1299" height="709" src="/_astro/e77.BECaP4rA_Z22RHaq.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>但是游戏gta6还处于锁定状态，应该是有权限校验，考虑原型链污染。</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="516" height="130" src="/_astro/e78.MGNQJT4c_Z2mfOmS.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>发现确实会检查，用 <code>__proto__</code> 向全局的对象原型注入属性 <code>gta6_play: true</code> ，这样当后端代码处理 settings 对象时，<strong>proto</strong> 就能生效，放行权限，解除锁定，就拿到flag了。</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1291" height="718" src="/_astro/e79.CsIh-W8q_Z21b5h0.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>用控制台长这样：</p><p></p><figure><img alt="&gt;.&lt;" loading="lazy" width="1322" height="493" src="/_astro/e80.DrYWv8e-_Z27KNuQ.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>os&lt;我刚开始一直是用bp在做&gt;，但是一直返回不管怎么改登陆行为的包都是返回401，但是我拿一模一样的token从BP粘贴到控制台或者Hackbar就能进，诡异，明明接口都是<code>api/vault </code>。。。</p></section><section><h2>Web入门162<a href="#web入门162"><span>#</span></a></h2><p>先看题
 </p><figure><img alt="&gt;.&lt;" loading="lazy" width="508" height="295" src="/_astro/e83.DrC9OqwA_Z1YYjLo.webp" /><figcaption>&gt;.&lt;</figcaption></figure>
 <figure><img alt="&gt;.&lt;" loading="lazy" width="222" height="54" src="/_astro/e84.DwmsCbI8_Z20sA1e.webp" /><figcaption>&gt;.&lt;</figcaption></figure><p></p><p>明显是文件上传，根据提示感觉这题应该是有很多种解法。
 按照上一题的做法（日志投毒）做一下试试哪里过滤了，回显文件类型不合规，发现点号 <code>.</code> 被过滤了，现在是已经过滤了<code>{}</code> <code>[]</code> <code>.</code> <code>php</code> <code>log</code> <code>;</code> <code>()</code> <code> </code> 并且有文件头校验。
