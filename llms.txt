@@ -14,6 +14,7 @@
 - [打赏](https://kitty-xm.github.io/sponsor/): 如果我的内容对你有帮助，欢迎通过以下方式打赏我，你的支持是我持续创作的动力！
 
 ## Recent Posts
+- [周报7](https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A57/)
 - [周报6](https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A56/)
 - [一些概念](https://kitty-xm.github.io/posts/%E4%B8%80%E4%BA%9B%E6%A6%82%E5%BF%B5/)
 - [周报5](https://kitty-xm.github.io/posts/%E5%91%A8%E6%8A%A55/)
